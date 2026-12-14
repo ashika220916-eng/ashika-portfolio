@@ -1,0 +1,95 @@
+/*
+ * Design tokens — monochrome: warm paper & soft ink.
+ * No hue accent. Emphasis = scale, weight, ink, motion, and the paper↔ink inversion.
+ */
+:root {
+  /* Light theme (default) */
+  --paper: #f3f2ee; /* page background */
+  --paper-60: #f3f2ee99; /* paper at 60% — overlays, frosted nav bg */
+  --paper-28: #f3f2ee47; /* paper at 28% — subtle fills, hover washes */
+  --ink: #2b2b2a; /* primary text, rules, buttons, the "accent" */
+  --ink-60: #2b2b2a99; /* secondary text, mono meta labels */
+  --ink-28: #2b2b2a47; /* placeholder text, inactive states */
+  --ink-10: #2b2b2a1a; /* 1px hairline rules, grid overlay */
+
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --muted: var(--ink-60);
+  --rule: var(--ink-10);
+  --accent: var(--ink); /* accent = ink; inverted blocks use paper on ink */
+  --radius: 14px;
+
+  /*
+   * --ink-60 composited on --paper ≈ #7b7b78 → 3.79:1. That fails 4.5:1 for small text,
+   * so small body/meta text uses --muted-text (#5c5b59 → 6.06:1). --muted stays for large/decorative use.
+   */
+  --muted-text: #5c5b59;
+
+  /* Inverted blocks (preloader, transitions, CTA, hovered row, toasts, menu) */
+  --inverse-bg: var(--ink);
+  --inverse-fg: var(--paper);
+  --inverse-muted: #a9a8a4; /* small text on ink, 5.96:1 */
+  --inverse-rule: #f3f2ee1a;
+
+  /* Frosted nav background */
+  --frost: var(--paper-60);
+
+  /* Type scale (fluid) */
+  --fs-display: max(6rem, 12vw);
+  --fs-h1: clamp(2.5rem, 6vw, 5.5rem);
+  --fs-h2: clamp(1.75rem, 3.6vw, 3rem);
+  --fs-h3: clamp(1.25rem, 2vw, 1.625rem);
+  --fs-body: 1.0625rem;
+  --fs-mono: 0.75rem;
+  --tracking-mono: 0.08em;
+
+  /* Spacing: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 160 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 160px;
+
+  /* Motion (mirrors motion.config.ts for CSS-only transitions) */
+  --dur-fast: 0.4s;
+  --dur-base: 0.8s;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Layout */
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --page-x: clamp(20px, 4vw, 64px);
+  --nav-h: 64px;
+
+  color-scheme: light;
+}
+
+/* Brief specifies a 6rem minimum for display type; below 480px that overflows "Designer",
+   so phones scale with the viewport instead. */
+@media (max-width: 479px) {
+  :root {
+    --fs-display: 21vw;
+  }
+}
+
+[data-theme="dark"] {
+  /* Dark theme = the same two colours swapped */
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --muted: var(--paper-60);
+  --rule: #f3f2ee1a;
+  --accent: var(--paper);
+  --muted-text: #a9a8a4; /* 5.96:1 on ink (paper-60 alone is 5.56:1) */
+  --inverse-bg: var(--paper);
+  --inverse-fg: var(--ink);
+  --inverse-muted: #5c5b59; /* small text on paper, 6.06:1 */
+  --inverse-rule: var(--ink-10);
+  --frost: #2b2b2a99;
+
+  color-scheme: dark;
+}

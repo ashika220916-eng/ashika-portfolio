@@ -1,0 +1,110 @@
+[
+  {
+    "file": "/work/beehub-design-system/01-beehub-hr-admin-dashboard-built-from.webp",
+    "alt": "BeeHub HR admin dashboard built from the design system",
+    "width": 1440,
+    "height": 1777
+  },
+  {
+    "file": "/work/beehub-design-system/02-user-management-screen-from-the-spacing.webp",
+    "alt": "User management screen from the spacing guideline",
+    "width": 1440,
+    "height": 1024
+  },
+  {
+    "file": "/work/beehub-design-system/03-dashboard-page.webp",
+    "alt": "Dashboard page",
+    "width": 1440,
+    "height": 1777
+  },
+  {
+    "file": "/work/beehub-design-system/04-button-documentation-primary-secondary-destructive-and.webp",
+    "alt": "Button documentation: primary, secondary, destructive and coloured buttons in normal, hover, pressed and disabled states",
+    "width": 2880,
+    "height": 1125
+  },
+  {
+    "file": "/work/beehub-design-system/05-leave-attendance-notify-review-objective-and.webp",
+    "alt": "Leave, Attendance, Notify, Review, Objective and Feed tags",
+    "width": 146,
+    "height": 427
+  },
+  {
+    "file": "/work/beehub-design-system/06-rejected-approved-pending-and-cancelled-status.webp",
+    "alt": "Rejected, Approved, Pending and Cancelled status chips",
+    "width": 138,
+    "height": 185
+  },
+  {
+    "file": "/work/beehub-design-system/07-text-input-in-normal-clicked-filled.webp",
+    "alt": "Text input in normal, clicked, filled, error and disabled states",
+    "width": 1274,
+    "height": 140
+  },
+  {
+    "file": "/work/beehub-design-system/08-email-and-password-fields-across-the.webp",
+    "alt": "Email and password fields across the same five states, with show and hide password",
+    "width": 1647,
+    "height": 435
+  },
+  {
+    "file": "/work/beehub-design-system/09-navigation-item-in-default-and-active.webp",
+    "alt": "Navigation item in default and active states",
+    "width": 492,
+    "height": 342
+  },
+  {
+    "file": "/work/beehub-design-system/10-four-step-stepper-from-personal-details-to.webp",
+    "alt": "Four-step stepper from Personal details to System plans, shown at each step",
+    "width": 840,
+    "height": 545
+  },
+  {
+    "file": "/work/beehub-design-system/11-side-navigation-variants-for-employee-and.webp",
+    "alt": "Side navigation variants for employee and admin roles, with active states",
+    "width": 840,
+    "height": 984
+  },
+  {
+    "file": "/work/beehub-design-system/12-notification-items-for-leave-approval-and.webp",
+    "alt": "Notification items for leave approval and auto clock-out, with module tags",
+    "width": 1192,
+    "height": 264
+  },
+  {
+    "file": "/work/beehub-design-system/13-success-and-error-toast-messages.webp",
+    "alt": "Success and error toast messages",
+    "width": 1084,
+    "height": 223
+  },
+  {
+    "file": "/work/beehub-design-system/14-otp-verification-dialog-shown-across-five.webp",
+    "alt": "OTP verification dialog shown across five states",
+    "width": 2880,
+    "height": 397
+  },
+  {
+    "file": "/work/beehub-design-system/15-performance-objective-board-with-task-cards.webp",
+    "alt": "Performance objective board with task cards in kanban columns",
+    "width": 1348,
+    "height": 542
+  },
+  {
+    "file": "/work/beehub-design-system/16-desktop-performance-board-with-four-columns.webp",
+    "alt": "Desktop performance board with four columns of task cards",
+    "width": 1348,
+    "height": 542
+  },
+  {
+    "file": "/work/beehub-design-system/17-mobile-performance-screen-with-tabs-search.webp",
+    "alt": "Mobile performance screen with tabs, search and a stacked To-do column",
+    "width": 392,
+    "height": 809
+  },
+  {
+    "file": "/work/beehub-design-system/18-beehub-hr-admin-dashboard.webp",
+    "alt": "BeeHub HR admin dashboard",
+    "width": 1440,
+    "height": 1777
+  }
+]

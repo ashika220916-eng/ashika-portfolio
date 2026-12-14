@@ -1,0 +1,284 @@
+---
+title: "BeeHub HR — Design System"
+kicker: "Design System Case Study"
+hook: "An atomic component library that keeps every module of an HR platform — from leave requests to performance reviews — speaking the same visual language."
+description: "How I built BeeHub HR's atomic design system in Figma: tokens, components, states and templates for an HRMS across web and mobile."
+sector: "HR Tech"
+scope: "Design System"
+duration: "3 months"
+role: "Product Designer"
+order: 1
+cover: "/work/beehub-design-system/01-beehub-hr-admin-dashboard-built-from.webp"
+coverAlt: "BeeHub HR admin dashboard built from the design system"
+meta:
+  - { label: "Role", value: "Product Designer" }
+  - { label: "Product", value: "HRMS, web + mobile" }
+  - { label: "Tool", value: "Figma" }
+  - { label: "Scope", value: "Tokens → Pages" }
+  - { label: "Sector", value: "HR Tech" }
+  - { label: "Duration", value: "3 months" }
+---
+
+<Section index="01" title="Project overview" heading="One product, many modules, one visual language.">
+
+BeeHub HR brings dashboards, teams, leave, attendance, people, documents, performance, recruitment and asset management into a single platform. Each module was growing on its own, so I built a shared system in Figma for every screen to draw from.
+
+<CardGrid items={[
+  { title: "The system", body: "Organised with Atomic Design. Colour, type, spacing and icons feed atoms, atoms combine into molecules and organisms, and those assemble into full desktop and mobile templates." },
+  { title: "My role", body: "I defined the foundations, designed and documented each component with its variants and states, and assembled the templates that prove the pieces work together." },
+  { title: "The goal", body: "Make a new screen something you assemble rather than reinvent: consistent for employees and admins, and predictable for the developers building it." }
+]} />
+
+<StatStrip stats={[
+  { value: 33, label: "Component and pattern pages" },
+  { value: 30, label: "Colour styles, incl. 3 gradients" },
+  { value: 4, label: "Interaction states on every button" },
+  { value: 4, label: "Inter weights in the type scale" },
+  { value: 2, label: "Icon styles: outline + solid" },
+  { value: 1440, suffix: "px", label: "Desktop canvas, plus mobile" }
+]} />
+
+### What's in the library
+
+<LibraryIndex
+  items={["Colours", "Typography", "Spacing guideline", "Icons", "Buttons", "Input fields", "Dropdowns", "Tooltips", "Search", "Top bar", "Tabs", "Side navigation", "Admin navigation", "Header", "Cards", "Tables", "Stats & charts", "Progress bar", "Organisation chart", "Shimmer loaders", "Dialogs", "Forms", "Alerts & notifications", "Profile tabs", "Mail template", "Profile sizes", "Star rating", "Mobile components", "Layout"]}
+  featured={["Buttons", "Input fields", "Dropdowns", "Side navigation", "Tables", "Alerts & notifications", "Mobile components"]}
+  note="Highlighted: components featured in this case study."
+/>
+
+</Section>
+
+<Section index="02" title="Design principles" heading="Four rules behind every decision.">
+
+An HR tool is used daily by people who are not designers. These principles kept the system calm, legible and predictable as it grew.
+
+<Principles items={[
+  { title: "Accessible by default", body: "The colour library is documented with WCAG 2.1 contrast guidance, so legibility is decided at the token, not fixed screen by screen." },
+  { title: "One accent, used with intent", body: "BeeHub orange marks the primary action, the active nav item and key headings. Warm neutrals carry everything else, so orange always means “look here”." },
+  { title: "Every state is designed", body: "Buttons ship normal, hover, pressed and disabled. Inputs ship normal, clicked, filled, error and disabled. Nothing is left for a developer to guess." },
+  { title: "Compose, don't recreate", body: "Components are Figma variants with clear properties. Screens are built from instances, so a fix to the source updates every screen that uses it." }
+]} />
+
+<Callout cite="From the colour docs">When it comes to color, contrast is critical for ensuring text is legible. We've added WCAG 2.1 contrast ratios to our color system so you can make sure you're designing with accessibility in mind.</Callout>
+
+</Section>
+
+<Section index="03" title="Colour" heading="A warm palette with a job for every colour.">
+
+Each style is named by role, not by look, and documented with where it may be used. Brand colours lead; neutrals and semantic scales do the quiet work. Click any swatch to copy its hex.
+
+<SwatchGrid title="Brand" swatches={[
+  { hex: "#F57F17", name: "Orange", role: "Primary", usage: "BeeHub's brand colour. Primary actions, icon fills, accents and active states." },
+  { hex: "#DA6701", name: "Dark orange", role: "Primary", usage: "Heading colour and high-contrast brand moments." },
+  { hex: "#F79B4A", name: "Medium range", role: "Secondary", usage: "Supports the primary orange in charts, hover and pressed states." },
+  { hex: "#F4F8FF", name: "Link block", role: "Secondary", usage: "Hover backgrounds for secondary buttons, toggles and switches." }
+]} />
+
+<SwatchGrid title="Neutrals" swatches={[
+  { hex: "#FEFEFE", name: "White", role: "Background", usage: "Lowest-level background used on most screens." },
+  { hex: "#EFEDED", name: "Light gray", role: "Background", usage: "Section and page backgrounds." },
+  { hex: "#F5F5F5", name: "Dark gray", role: "Background", usage: "Disabled field background." },
+  { hex: "#C9C5C4", name: "Border regular", role: "Border", usage: "Containers: cards, inputs, search, dropdowns." },
+  { hex: "#F0F0F0", name: "Border light", role: "Border", usage: "Dividers and quieter containers." },
+  { hex: "#1F1E1E", name: "Display & header", role: "Text", usage: "Display text and page titles." },
+  { hex: "#5B5654", name: "Body text", role: "Text", usage: "Paragraphs, support text and sub-headers." },
+  { hex: "#7E7E7E", name: "Body text 03", role: "Text", usage: "Placeholder values in inputs and dropdowns." },
+  { hex: "#C4C4C4", name: "Disabled", role: "Text", usage: "Values in disabled components." }
+]} />
+
+### Semantic scales · muted → dark
+
+Muted for backgrounds · regular for fills with icons · dark for text and borders.
+
+<ColorScale name="Success" usage="Positive sentiment or a successful action — approvals, uploads, working hours." steps={[
+  { label: "Muted", hex: "#EEFFEB" }, { label: "Light", hex: "#CAFFC1" }, { label: "Regular", hex: "#2EBC31" }, { label: "Dark", hex: "#008000" }
+]} />
+
+<ColorScale name="Warning" usage="Pending items and states that need attention, such as after-hours status." steps={[
+  { label: "Regular", hex: "#FAC948" }, { label: "Dark", hex: "#CC8A11" }
+]} />
+
+<ColorScale name="Error" usage="Negative sentiment, error states and destructive actions." steps={[
+  { label: "Muted", hex: "#FCEDED" }, { label: "Light", hex: "#FFDCDA" }, { label: "Regular", hex: "#FF4B55" }, { label: "Medium", hex: "#D50000" }, { label: "Dark", hex: "#AD1206" }
+]} />
+
+</Section>
+
+<Section index="04" title="Typography" heading="One typeface, tuned for dense data.">
+
+HR screens are full of names, dates, IDs and tables. Inter stays readable at 10–13 px, so the scale leans on weight, not size, to build hierarchy.
+
+<TypeSpecimen specimens={[
+  { label: "Display", sample: "Display 1", size: 40, weight: 700, meta: "40 · Bold" },
+  { label: "Display", sample: "Display 2", size: 32, weight: 700, meta: "32 · Bold" },
+  { label: "Title", sample: "Title Text — Title 1", size: 24, weight: 600, meta: "24 · Semi-bold" },
+  { label: "Title", sample: "Title Text — Title 2", size: 20, weight: 600, meta: "20 · Semi-bold" },
+  { label: "Title", sample: "Title Text — Title 2", size: 18, weight: 600, meta: "18 · Semi-bold" },
+  { label: "Title", sample: "Title Text — Title 3", size: 14, weight: 600, meta: "14 · Semi-bold" },
+  { label: "Body", sample: "Body text Semi-bold 13", size: 13, weight: 600, meta: "13 · Semi-bold" },
+  { label: "Body", sample: "Body text Medium 13", size: 13, weight: 500, meta: "13 · Medium" },
+  { label: "Body", sample: "Body text Semi-bold 12", size: 12, weight: 600, meta: "12 · Semi-bold" },
+  { label: "Body", sample: "Body text Medium 12", size: 12, weight: 500, meta: "12 · Medium" },
+  { label: "Body", sample: "Body text Medium 10", size: 10, weight: 500, meta: "10 · Medium" },
+  { label: "Button", sample: "Button text Semi-bold 12", size: 12, weight: 600, meta: "12 · Semi-bold" }
+]} />
+
+Styles are published in Figma (e.g. H1 Bold · Inter 24 / Bold, Button Text · Inter 12 / Semi-bold), so text is applied by name rather than set by hand.
+
+</Section>
+
+<Section index="05" title="Spacing & grid" heading="A fixed frame, a flexible middle.">
+
+The spacing guideline locks the shell — top bar, side navigation, gutters — so each module only designs its content area. The same handful of values repeats everywhere.
+
+<GridDiagram />
+
+<CaseImage src="/work/beehub-design-system/02-user-management-screen-from-the-spacing.webp" caption="User management screen from the spacing guideline" speed={0.6} />
+
+<Aside label="Rhythm inside">Nav item / field 44 px · Table row 72 px · Icon 24 px</Aside>
+
+<Chips label="Recurring spacing values" items={["8 · icon → label", "12 · field padding", "20 · gutters, cards", "24 · icons", "44 · controls", "72 · table rows", "80 · top bar"]} />
+
+</Section>
+
+<Section index="06" title="Atomic design" heading="Small parts, assembled upward.">
+
+Every level is built only from the level below it. That rule is what makes the library scale: change an atom, and every molecule, organism and page that uses it follows. Scroll to watch it assemble.
+
+<AtomicSequence />
+
+<Aside label="Pages">Templates filled with real data, ready for review and build — admin dashboard, user management, performance (mobile). Foundations — colour, typography, spacing, icons — feed every level.</Aside>
+
+</Section>
+
+<Section index="07" title="Atoms" heading="Buttons that cover every intent and state.">
+
+Four button types map to four intents — primary, secondary, destructive and colour-coded actions like Clock in or Start break. Each is drawn in all four states, with or without an icon on either side.
+
+<CaseImage src="/work/beehub-design-system/04-button-documentation-primary-secondary-destructive-and.webp" caption="Buttons · normal, hover, pressed, disabled" />
+
+<CardGrid columns={4} items={[
+  { title: "Primary orange", body: "The one main action on a screen." },
+  { title: "Secondary orange", body: "Supporting actions beside a primary." },
+  { title: "Destructive", body: "Deletes and irreversible actions." },
+  { title: "Coloured", body: "Red, green and yellow for status-driven actions." }
+]} />
+
+<Gallery>
+  <CaseImage src="/work/beehub-design-system/05-leave-attendance-notify-review-objective-and.webp" caption="Module tags — a colour per module, so a notification says where it came from at a glance." />
+  <CaseImage src="/work/beehub-design-system/06-rejected-approved-pending-and-cancelled-status.webp" caption="Status chips — icon plus label plus colour, so status never depends on colour alone." />
+</Gallery>
+
+<Aside label="Toggle">Two variants, off and on. Used for binary settings such as the 12 / 24-hour clock.</Aside>
+
+<Aside label="Icons">Outline + solid. One icon family, grouped by category: interface, users, time & date, finance, devices and more. Grey at rest, orange when active — on the same 24 px grid everywhere.</Aside>
+
+</Section>
+
+<Section index="08" title="Molecules" heading="Fields that explain themselves.">
+
+Label, field, icon and helper text combine into one unit. Every input type — text, phone, email, password, OTP — shares the same five states, so a form reads the same in every module.
+
+<Chips label="Input field · five states" items={["Normal", "Clicked", "Filled", "Error", "Disabled"]} />
+
+<CaseImage src="/work/beehub-design-system/07-text-input-in-normal-clicked-filled.webp" caption="Text input across five states" />
+
+<CaseImage src="/work/beehub-design-system/08-email-and-password-fields-across-the.webp" caption="Email and password fields, with show and hide password" />
+
+<Gallery>
+  <CaseImage src="/work/beehub-design-system/09-navigation-item-in-default-and-active.webp" caption="Navigation item — active swaps grey for orange on a soft orange fill, so the current page is clear without shouting." />
+  <CaseImage src="/work/beehub-design-system/10-four-step-stepper-from-personal-details-to.webp" caption="Progress stepper — built for multi-step forms like onboarding a new employee." />
+</Gallery>
+
+</Section>
+
+<Section index="09" title="Organisms" heading="Sections you can drop into any module.">
+
+Navigation, feedback, dialogs and task cards are built once from molecules and reused across leave, attendance, performance and admin screens.
+
+<Gallery>
+  <CaseImage src="/work/beehub-design-system/11-side-navigation-variants-for-employee-and.webp" caption="Side navigation — role-aware: employees see their own modules; admins get Recruitment, Asset management and the Admin Tool." />
+  <div className="flex flex-col gap-[var(--gutter)]">
+    <CaseImage src="/work/beehub-design-system/12-notification-items-for-leave-approval-and.webp" caption="Notification feed · read · unread · module tag" />
+    <CaseImage src="/work/beehub-design-system/13-success-and-error-toast-messages.webp" caption="Toast messages · success · error · fixed or hug width" />
+  </div>
+</Gallery>
+
+<CaseImage src="/work/beehub-design-system/14-otp-verification-dialog-shown-across-five.webp" caption="Verification dialog · empty → typing → filled → error → verified" />
+
+<CaseImage src="/work/beehub-design-system/15-performance-objective-board-with-task-cards.webp" caption="Objective board · To-do · In progress · Submit for review" speed={0.6} />
+
+One card component — category, title, quarter, progress, priority and owner — repeats down every column of the performance board.
+
+</Section>
+
+<Section index="10" title="Component library & variants" heading="One component, many configurations.">
+
+Instead of dozens of loose button frames, the CTA is a single Figma component set. Designers pick type, size and icon position from properties — the same choices a developer exposes as props. Try it:
+
+<VariantPlayground />
+
+<NumberedList title="Anatomy" items={["Container · 44 high", "Icon slot · left or right", "Label · Button Text", "8 px icon gap"]} />
+
+<CardGrid columns={2} items={[
+  { title: "CTA · 13 variants", body: "Type, size, icon position." },
+  { title: "Buttons · 5 variants", body: "Primary, secondary, tertiary, disabled, red." },
+  { title: "Coloured actions · 4 variants", body: "Red, green, yellow." },
+  { title: "Toggle · 2 variants", body: "Off, on." }
+]} />
+
+</Section>
+
+<Section index="11" title="Design tokens" heading="Decide once, reuse everywhere.">
+
+Colours and text are published as named Figma styles and variables, grouped by role — Background, Border, Input, State. Components reference the name, never a raw hex.
+
+<TokenDemo />
+
+<Chips label="Text styles" items={["H1 Bold · Inter 24 / 700", "Body Text Semi 1 · Inter 13 / 600", "Body Text Medium 3 · Inter 12 / 500", "Button Text · Inter 12 / 600", "title 4 · Inter 13 / 600"]} />
+
+Role-based names (Body, Border, State/Error/Dark) read the same way to a designer and a developer, so handoff becomes a lookup, not a guess.
+
+</Section>
+
+<Section index="12" title="Responsive design" heading="Same components, pocket-sized.">
+
+A dedicated mobile components page adapts the desktop pieces for phones. The performance board shows the idea: the layout changes, the components don't.
+
+<div className="grid items-start gap-[var(--gutter)] md:grid-cols-[2.4fr_1fr]">
+  <CaseImage src="/work/beehub-design-system/16-desktop-performance-board-with-four-columns.webp" caption="Desktop · columns side by side" />
+  <CaseImage src="/work/beehub-design-system/17-mobile-performance-screen-with-tabs-search.webp" caption="Mobile · one column" />
+</div>
+
+<CardGrid items={[
+  { title: "Tabs → pills", body: "Dashboard · Quarter · Objective become a swipeable row with a filled orange pill for the active view." },
+  { title: "Columns → stack", body: "Board columns collapse to one scrolling list, led by the status header and its count badge." },
+  { title: "Same card, same tokens", body: "The task card keeps its category, title, progress and priority, resized for a phone screen." }
+]} />
+
+</Section>
+
+<Section index="13" title="Outcome & impact" heading="A full dashboard, assembled from parts.">
+
+The admin dashboard is the proof: every element on it comes from the library. Nothing on this screen was drawn as a one-off.
+
+<CaseImage src="/work/beehub-design-system/18-beehub-hr-admin-dashboard.webp" caption="BeeHub HR admin dashboard" speed={0.5} />
+
+<NumberedList title="Components on this screen" items={["Side navigation", "Search field", "Tabs + primary button", "Stat cards", "Dropdown menu", "Donut chart", "Data table + status", "Toggle", "Bar chart + filters"]} />
+
+<CardGrid columns={4} items={[
+  { title: "Consistency", body: "Every module shares one shell, one palette and one type scale." },
+  { title: "Speed", body: "New screens start from tested components instead of a blank frame." },
+  { title: "Clear handoff", body: "States, names and usage notes are documented next to each component." },
+  { title: "Room to grow", body: "New modules plug into the existing navigation, tags and patterns." }
+]} />
+
+### What I'd do next
+
+<StepList steps={[
+  "Consolidate — merge overlapping button sets and styles into one source each.",
+  "Measure contrast — print the WCAG ratio on every swatch and pair.",
+  "Tokenise spacing — turn the recurring 8 / 12 / 20 / 24 values into variables."
+]} />
+
+</Section>

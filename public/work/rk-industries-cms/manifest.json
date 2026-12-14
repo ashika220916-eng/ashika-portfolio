@@ -1,0 +1,44 @@
+[
+  {
+    "file": "/work/rk-industries-cms/01-cover-turning-excel-master-data-into.webp",
+    "alt": "Cover: Turning Excel master data into a structured CMS, showing the original Excel sheet beside the CMS create screen",
+    "width": 2400,
+    "height": 1800
+  },
+  {
+    "file": "/work/rk-industries-cms/02-excel-sheet-rkis-data-management-jb.webp",
+    "alt": "Excel sheet: RKIS Data Management – JB Design, with DESGCODE, DESIGN and ACTIVE columns",
+    "width": 1502,
+    "height": 850
+  },
+  {
+    "file": "/work/rk-industries-cms/03-cms-screen-jb-design-list-with.webp",
+    "alt": "CMS screen: JB Design List with search, status filters, table and row actions",
+    "width": 1600,
+    "height": 1138
+  },
+  {
+    "file": "/work/rk-industries-cms/04-excel-sheet-rkis-data-management-company.webp",
+    "alt": "Excel sheet: RKIS Data Management – Company Location records",
+    "width": 1502,
+    "height": 850
+  },
+  {
+    "file": "/work/rk-industries-cms/05-cms-screen-company-location-create-form.webp",
+    "alt": "CMS screen: Company Location – Create form with five fields, upload and comment",
+    "width": 1600,
+    "height": 900
+  },
+  {
+    "file": "/work/rk-industries-cms/06-excel-sheet-rkis-data-management-master.webp",
+    "alt": "Excel sheet: RKIS Data Management – Master Season with season codes and active flags",
+    "width": 1502,
+    "height": 850
+  },
+  {
+    "file": "/work/rk-industries-cms/07-cms-screen-master-season-view-with.webp",
+    "alt": "CMS screen: Master Season – View with details, upload, comment and audit item table",
+    "width": 1600,
+    "height": 900
+  }
+]

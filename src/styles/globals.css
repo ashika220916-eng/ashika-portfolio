@@ -1,0 +1,329 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Theme toggles via [data-theme] on <html>, not the OS media query (Phase 5 adds the toggle). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Expose tokens to Tailwind utilities: bg-bg, text-fg, text-muted, border-rule, bg-inverse … */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted-text);
+  --color-muted-soft: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-inverse: var(--inverse-bg);
+  --color-on-inverse: var(--inverse-fg);
+  --color-on-inverse-muted: var(--inverse-muted);
+  --color-inverse-rule: var(--inverse-rule);
+  --color-frost: var(--frost);
+
+  --font-sans: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --text-display: var(--fs-display);
+  --text-h1: var(--fs-h1);
+  --text-h2: var(--fs-h2);
+  --text-h3: var(--fs-h3);
+  --text-body: var(--fs-body);
+  --text-mono: var(--fs-mono);
+
+  --radius-card: var(--radius);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    line-height: 1.55;
+    background: var(--bg);
+    color: var(--fg);
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  ::selection {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  /* Visible focus ring everywhere — the custom cursor never replaces it. */
+  :focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  /* Mono meta label: ./since 2024, [01], (IST) */
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--muted-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page-x {
+    padding-inline: var(--page-x);
+  }
+
+  /* 12-column grid used across the site (overlay easter egg in Phase 5 mirrors this). */
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .hairline {
+    border-color: var(--rule);
+  }
+
+  .inverse {
+    background: var(--inverse-bg);
+    color: var(--inverse-fg);
+  }
+}
+
+/* ---------- Motion bootstrapping ---------- */
+/* Hide above-the-fold pieces between first paint and GSAP setting their start state (no flash). */
+html.motion-ok:not(.motion-ready) [data-hero-hide] {
+  visibility: hidden;
+}
+html.preloaded .preloader,
+html:not(.motion-ok) .preloader {
+  display: none;
+}
+
+/* ---------- Rolling text (nav links) ---------- */
+.roll-inner {
+  display: inline-flex;
+}
+.roll-char {
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.2em;
+  line-height: 1.2;
+  overflow: hidden;
+}
+.roll-char > span {
+  display: block;
+  transition: transform var(--dur-fast) var(--ease-out);
+  transition-delay: calc(var(--i) * 18ms);
+}
+.roll-host:hover .roll-char > span,
+.roll-host:focus-visible .roll-char > span {
+  transform: translateY(-100%);
+}
+
+/* ---------- Custom cursor ---------- */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+.cursor {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  mix-blend-mode: difference;
+  color: var(--paper);
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+html:not(.has-cursor) .cursor {
+  display: none;
+}
+.cursor[data-visible="true"] {
+  opacity: 1;
+}
+.cursor-ring-pos,
+.cursor-dot-pos {
+  position: fixed;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 999px;
+  background: var(--paper);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.cursor-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 999px;
+  border: 1px solid var(--paper);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+.cursor-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0;
+  transform: scale(0.42);
+  white-space: nowrap;
+  transition: opacity var(--dur-fast);
+}
+.cursor[data-state="link"] .cursor-ring {
+  transform: scale(1.6);
+  background: var(--paper);
+}
+.cursor[data-state="link"] .cursor-dot {
+  transform: scale(0);
+}
+.cursor[data-state="view"] .cursor-ring,
+.cursor[data-state="drag"] .cursor-ring {
+  transform: scale(2.4);
+  background: var(--paper);
+}
+.cursor[data-state="view"] .cursor-label,
+.cursor[data-state="drag"] .cursor-label {
+  opacity: 1;
+}
+.cursor[data-state="view"] .cursor-dot,
+.cursor[data-state="drag"] .cursor-dot,
+.cursor[data-state="hidden"] .cursor-ring,
+.cursor[data-state="hidden"] .cursor-dot {
+  transform: scale(0);
+}
+.cursor.is-down .cursor-ring {
+  transform: scale(0.8);
+}
+
+/* ---------- Theme switch via View Transitions ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------- Scroll cue ---------- */
+@keyframes cue {
+  0%,
+  100% {
+    transform: translateY(-20%);
+  }
+  50% {
+    transform: translateY(20%);
+  }
+}
+.scroll-cue {
+  display: inline-block;
+  animation: cue 1.6s var(--ease-in-out) infinite;
+}
+
+/* ---------- Underline that draws on hover (transform only) ---------- */
+.draw-line {
+  position: relative;
+}
+.draw-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.08em;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.draw-line:hover::after,
+.draw-line:focus-visible::after,
+.group:hover .draw-line::after,
+.group:focus-visible .draw-line::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- BeeHub atomic sequence: stage only where it can animate ---------- */
+.atomic-stage {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (hover: hover) {
+  .atomic-root {
+    display: flex;
+    align-items: center;
+    height: 100svh;
+  }
+  .atomic-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  }
+  .atomic-fallback {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* SplitText line masks: room for descenders (g, y, p) without shifting layout. */
+.split-line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Reduced motion: CSS-level safety net. GSAP code also branches via gsap.matchMedia(). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+    scroll-behavior: auto !important;
+  }
+}
